@@ -1,0 +1,30 @@
+{
+  "name": "sdlc-automation",
+  "version": "1.0.0",
+  "description": "This is complete automated agent that build feature using jira tickets",
+  "license": "ISC",
+  "author": "Piyush Patel",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "tunnel": "cloudflared tunnel --url http://localhost:8000",
+    "test": "node --test tests/*.test.js",
+    "test:jira": "node --test tests/jira-worker.test.js",
+    "test:github": "node --test tests/github-worker.test.js",
+    "test:llm": "node --test tests/llm.test.js",
+    "test:llm:live": "node tests/llm-live.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.46.0",
+    "cloudflared": "^0.7.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "openai": "^6.32.0",
+    "ws": "^8.19.0"
+  }
+}
